@@ -11,6 +11,7 @@ feelody · 백엔드 API
     uvicorn app:app --reload --port 8000
 """
 
+import os
 import threading
 import traceback
 from contextlib import asynccontextmanager
@@ -35,7 +36,16 @@ def _warmup():
     """무거운 모델/임베딩을 백그라운드에서 준비한다."""
     global _recommender
     try:
-        rec = SongRecommender()
+        # 환경변수로 곡 수/시퀀스 길이를 조절할 수 있다(저사양·데모용).
+        #   FEELODY_MAX_SONGS=300  FEELODY_MAX_SEQ=128
+        max_songs = os.getenv("FEELODY_MAX_SONGS")
+        max_seq = os.getenv("FEELODY_MAX_SEQ")
+        kwargs = {}
+        if max_songs:
+            kwargs["max_songs"] = int(max_songs)
+        if max_seq:
+            kwargs["max_seq_length"] = int(max_seq)
+        rec = SongRecommender(**kwargs)
         with _lock:
             _recommender = rec
             _state["status"] = "ready"

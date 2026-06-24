@@ -27,7 +27,7 @@ CACHE_DIR = Path(".cache")
 
 class SongRecommender:
     def __init__(self, data_path=DATA_PATH, model_name=MODEL_NAME, device=None,
-                 max_seq_length=256):
+                 max_seq_length=256, max_songs=None):
         # 가사 없는 행은 제외
         self.df = (
             pd.read_csv(data_path)
@@ -38,6 +38,16 @@ class SongRecommender:
         # 중복 곡 제거
         self.df.drop_duplicates(subset=["song_id"], inplace=True)
         self.df.reset_index(drop=True, inplace=True)
+
+        # max_songs: 곡 수를 제한한다(저사양/데모 환경에서 빌드 시간 단축용).
+        # 차트 순위(Rank)가 높은 곡 위주로 남겨 인지도 높은 곡을 우선한다.
+        # None이면 전체 곡을 사용한다.
+        if max_songs:
+            self.df = (
+                self.df.sort_values("Rank")
+                .head(int(max_songs))
+                .reset_index(drop=True)
+            )
 
         # device=None 이면 sentence-transformers가 자동으로 GPU/CPU 선택
         self.model = SentenceTransformer(model_name, device=device)
