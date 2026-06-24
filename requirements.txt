@@ -1,0 +1,8 @@
+# GPU 머신이면 그대로 설치하면 됩니다.
+# CPU/디스크가 제한된 환경에서는 먼저 CPU 전용 torch를 설치해 용량을 아끼세요:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pandas>=2.0
+numpy>=1.24
+sentence-transformers>=2.7
