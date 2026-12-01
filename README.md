@@ -18,7 +18,9 @@ A1은 프로젝트의 첫 실험이 아니라 **검색 후보와 최종 추천�
 
 **A1로 이어진 질문:** 039번 일기의 후보 30개를 전부 채점하니 검색 19위와 22위에는 적합곡이 있었지만, 재순위화 뒤 상위 3곡은 모두 0점이었다. 최종 추천만 보면 “검색이 못 찾았다”와 “찾고도 순위에서 밀렸다”를 구별할 수 없다. 이 구분이 아래 A1 후보 진단을 읽는 출발점이다. **초기 10편 파일럿과 A1의 12편 파일럿은 별도 평가**이며, 위 숫자를 A3·A4의 1위 적합률과 이어 붙여 성능 향상률로 계산하지 않는다.
 
-초기 기록: [B1·B2·B3 설계와 블라인드 채점](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/docs/experiments.md) · [10편 파일럿 집계 및 039번 진단](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/reports/top3_pilot.json) · [추임새 비교 코드](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/research/adlib_ablation.py) · [50곡 후보 실험 코드](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/feelody_rerank_preview.py). 웹 MVP의 [LLM 추천과 30편 비교](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/README.md)는 후보 카탈로그도 바뀐 별도 서비스 평가다.
+**[A1 이전 실험 보관함: 실패 사례·코드·결과표](research/pre-a1/README.md)**
+
+초기 기록: [B1·B2·B3 설계와 블라인드 채점](research/pre-a1/docs/experiments.md) · [10편 파일럿 집계 및 039번 진단](research/pre-a1/reports/top3_pilot.json) · [추임새 비교 코드](research/pre-a1/research/adlib_ablation.py) · [50곡 후보 실험 코드](research/pre-a1/feelody_rerank_preview.py). 웹 MVP의 [LLM 추천과 30편 비교](https://github.com/sihyeonseo/web_feelody/blob/029d0f1bbacb614c075719f2dba74ec9df397839/README.md)는 후보 카탈로그도 바뀐 별도 서비스 평가다.
 
 ## 어떻게 한 곡을 고르는가
 
