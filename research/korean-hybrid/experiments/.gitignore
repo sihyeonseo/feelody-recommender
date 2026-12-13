@@ -1,0 +1,6 @@
+syn_*.json
+shift_*.json
+*40_scores.csv
+*.zip
+modelcache/
+private/
