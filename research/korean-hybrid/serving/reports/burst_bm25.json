@@ -1,0 +1,138 @@
+{
+  "mode": "bm25",
+  "requests": 12,
+  "statuses": {
+    "202": 4,
+    "503": 8
+  },
+  "post_ms": [
+    8.86,
+    15.46,
+    15.82,
+    16.26,
+    17.07,
+    17.53,
+    17.99,
+    18.33,
+    12.45,
+    19.85,
+    19.76,
+    20.13
+  ],
+  "rejected_ms": [
+    15.82,
+    16.26,
+    17.07,
+    17.53,
+    17.99,
+    18.33,
+    19.76,
+    20.13
+  ],
+  "retry_headers": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "first_snapshot": {
+    "status": "ready",
+    "mode": "bm25",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 1,
+    "waiting": 2,
+    "max_waiting": 2,
+    "current_stage": "running",
+    "counts": {
+      "accepted": 4,
+      "full": 8,
+      "done": 1
+    },
+    "p50_ms": 14.86,
+    "p95_ms": 14.86,
+    "samples": 1,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  },
+  "completed": [
+    {
+      "state": "done",
+      "wait_ms": 0,
+      "run_ms": 15,
+      "pool": 1,
+      "stages_ms": {
+        "lexical": 2.1
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 9,
+      "run_ms": 20,
+      "pool": 1,
+      "stages_ms": {
+        "lexical": 1.51
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 40,
+      "run_ms": 20,
+      "pool": 1,
+      "stages_ms": {
+        "lexical": 1.58
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 29,
+      "run_ms": 20,
+      "pool": 1,
+      "stages_ms": {
+        "lexical": 1.58
+      }
+    }
+  ],
+  "live_probes": 2,
+  "live_max_ms": 3.06,
+  "drain_s": 0.545,
+  "after_drain": {
+    "state": "done",
+    "wait_ms": 0,
+    "run_ms": 14,
+    "pool": 1,
+    "stages_ms": {
+      "lexical": 2.48
+    }
+  },
+  "final": {
+    "status": "ready",
+    "mode": "bm25",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 0,
+    "waiting": 0,
+    "max_waiting": 2,
+    "current_stage": null,
+    "counts": {
+      "accepted": 5,
+      "full": 8,
+      "done": 5
+    },
+    "p50_ms": 20.22,
+    "p95_ms": 20.48,
+    "samples": 5,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  }
+}
