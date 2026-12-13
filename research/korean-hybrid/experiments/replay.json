@@ -1,0 +1,50 @@
+[
+  {
+    "k": 5,
+    "same": 36,
+    "lost_known_hits": 27,
+    "unknown": 66,
+    "lo": 23,
+    "hi": 89
+  },
+  {
+    "k": 10,
+    "same": 54,
+    "lost_known_hits": 19,
+    "unknown": 48,
+    "lo": 31,
+    "hi": 79
+  },
+  {
+    "k": 15,
+    "same": 68,
+    "lost_known_hits": 13,
+    "unknown": 34,
+    "lo": 37,
+    "hi": 71
+  },
+  {
+    "k": 20,
+    "same": 75,
+    "lost_known_hits": 11,
+    "unknown": 27,
+    "lo": 39,
+    "hi": 66
+  },
+  {
+    "k": 25,
+    "same": 88,
+    "lost_known_hits": 6,
+    "unknown": 14,
+    "lo": 44,
+    "hi": 58
+  },
+  {
+    "k": 30,
+    "same": 102,
+    "lost_known_hits": 0,
+    "unknown": 0,
+    "lo": 50,
+    "hi": 50
+  }
+]
