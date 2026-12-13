@@ -1,0 +1,9 @@
+private/
+modelcache/
+.feelody/
+__pycache__/
+*.zip
+*.log
+*.csv
+*.npy
+.env*

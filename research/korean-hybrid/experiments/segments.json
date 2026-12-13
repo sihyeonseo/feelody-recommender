@@ -1,0 +1,35 @@
+{
+  "A1_BM25_reproduced": 114,
+  "A3": {
+    "total": {
+      "n": 102,
+      "baseline": 50,
+      "bm25": 35,
+      "hybrid": 56,
+      "gain": 6,
+      "loss": 0,
+      "outside_top30": 66,
+      "unresolved_bm25_hits": 6
+    },
+    "ref_miss": {
+      "n": 78,
+      "baseline": 33,
+      "bm25": 13,
+      "hybrid": 34,
+      "gain": 1,
+      "loss": 0,
+      "outside_top30": 56,
+      "unresolved_bm25_hits": 6
+    },
+    "ref_hit": {
+      "n": 24,
+      "baseline": 17,
+      "bm25": 22,
+      "hybrid": 22,
+      "gain": 5,
+      "loss": 0,
+      "outside_top30": 10,
+      "unresolved_bm25_hits": 0
+    }
+  }
+}

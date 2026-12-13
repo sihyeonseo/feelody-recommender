@@ -1,0 +1,21 @@
+services:
+  feelody:
+    build:
+      context: .
+      args:
+        TORCH_BUILD: cpu
+    ports:
+      - "127.0.0.1:8787:8787"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    stop_grace_period: 20s
+    environment:
+      FEEL_DEVICE: cpu
+      FEEL_QUEUE: 2
+      FEEL_TIMEOUT: 120
+      FEEL_WAIT: 240
+    volumes:
+      - ./private:/app/private:ro
+      - ./modelcache:/app/modelcache:ro

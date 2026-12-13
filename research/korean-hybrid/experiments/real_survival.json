@@ -1,0 +1,26 @@
+{
+  "flatIP": {
+    "candidate_matches": 3420,
+    "total_slots": 3420,
+    "retained_winner": 102,
+    "n": 102,
+    "retained_suitable": 50,
+    "n_suitable": 50
+  },
+  "hnsw32_32": {
+    "candidate_matches": 3015,
+    "total_slots": 3420,
+    "retained_winner": 88,
+    "n": 102,
+    "retained_suitable": 40,
+    "n_suitable": 50
+  },
+  "hnsw32_128": {
+    "candidate_matches": 3314,
+    "total_slots": 3420,
+    "retained_winner": 100,
+    "n": 102,
+    "retained_suitable": 48,
+    "n_suitable": 50
+  }
+}

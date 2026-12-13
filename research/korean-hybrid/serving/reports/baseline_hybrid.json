@@ -1,0 +1,142 @@
+{
+  "mode": "hybrid",
+  "requests": 12,
+  "statuses": {
+    "202": 3,
+    "503": 9
+  },
+  "post_ms": [
+    13.21,
+    24.5,
+    29.98,
+    28.34,
+    31.05,
+    32.42,
+    32.24,
+    15.92,
+    33.42,
+    33.93,
+    32.28,
+    32.86
+  ],
+  "rejected_ms": [
+    29.98,
+    28.34,
+    31.05,
+    32.42,
+    32.24,
+    33.42,
+    33.93,
+    32.28,
+    32.86
+  ],
+  "retry_headers": [
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30"
+  ],
+  "first_snapshot": {
+    "status": "ready",
+    "mode": "hybrid",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 1,
+    "waiting": 2,
+    "max_waiting": 2,
+    "current_stage": "encode",
+    "counts": {
+      "accepted": 3,
+      "full": 9
+    },
+    "p50_ms": null,
+    "p95_ms": null,
+    "samples": 0,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  },
+  "completed": [
+    {
+      "state": "done",
+      "wait_ms": 0,
+      "run_ms": 52818,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 428.56,
+        "dense": 2.96,
+        "lexical": 3.11,
+        "rerank": 52368.33
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 52811,
+      "run_ms": 22472,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 245.55,
+        "dense": 4.64,
+        "lexical": 5.62,
+        "rerank": 22207.13
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 75277,
+      "run_ms": 31397,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 265.62,
+        "dense": 3.52,
+        "lexical": 2.34,
+        "rerank": 31112.54
+      }
+    }
+  ],
+  "live_probes": 209,
+  "live_max_ms": 56.13,
+  "drain_s": 106.933,
+  "after_drain": {
+    "state": "done",
+    "wait_ms": 0,
+    "run_ms": 30451,
+    "pool": 31,
+    "stages_ms": {
+      "encode": 640.98,
+      "dense": 3.27,
+      "lexical": 4.9,
+      "rerank": 29793.8
+    }
+  },
+  "final": {
+    "status": "ready",
+    "mode": "hybrid",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 0,
+    "waiting": 0,
+    "max_waiting": 2,
+    "current_stage": null,
+    "counts": {
+      "accepted": 4,
+      "full": 9,
+      "done": 4
+    },
+    "p50_ms": 30450.92,
+    "p95_ms": 52817.68,
+    "samples": 4,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  }
+}
