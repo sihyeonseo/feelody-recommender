@@ -1,0 +1,14 @@
+services:
+  feelody:
+    build:
+      args:
+        TORCH_BUILD: cu128
+    environment:
+      FEEL_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
