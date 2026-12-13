@@ -1,0 +1,177 @@
+{
+  "mode": "hybrid",
+  "requests": 12,
+  "statuses": {
+    "202": 3,
+    "503": 9
+  },
+  "post_ms": [
+    13.78,
+    33.66,
+    36.72,
+    37.96,
+    38.81,
+    45.77,
+    51.97,
+    52.29,
+    27.51,
+    51.97,
+    51.96,
+    51.89
+  ],
+  "rejected_ms": [
+    36.72,
+    37.96,
+    38.81,
+    45.77,
+    51.97,
+    52.29,
+    51.97,
+    51.96,
+    51.89
+  ],
+  "retry_headers": [
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30",
+    "30"
+  ],
+  "first_snapshot": {
+    "status": "ready",
+    "mode": "hybrid",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 1,
+    "waiting": 2,
+    "max_waiting": 2,
+    "current_stage": "encode",
+    "counts": {
+      "accepted": 3,
+      "full": 9
+    },
+    "p50_ms": null,
+    "p95_ms": null,
+    "samples": 0,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  },
+  "opt_in_sequential_bm25_http_ms": [
+    14.27,
+    18.35,
+    12.34,
+    11.52,
+    12.0,
+    7.76,
+    6.23,
+    8.99,
+    8.74
+  ],
+  "during_quick": {
+    "status": "ready",
+    "mode": "hybrid",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 1,
+    "waiting": 2,
+    "max_waiting": 2,
+    "current_stage": "encode",
+    "counts": {
+      "accepted": 3,
+      "full": 9,
+      "quick_done": 9
+    },
+    "p50_ms": null,
+    "p95_ms": null,
+    "samples": 0,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  },
+  "completed": [
+    {
+      "state": "done",
+      "wait_ms": 0,
+      "run_ms": 28537,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 201.18,
+        "dense": 6.47,
+        "lexical": 8.03,
+        "rerank": 28300.81
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 28526,
+      "run_ms": 36812,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 299.25,
+        "dense": 3.67,
+        "lexical": 4.88,
+        "rerank": 36488.34
+      }
+    },
+    {
+      "state": "done",
+      "wait_ms": 65335,
+      "run_ms": 28546,
+      "pool": 31,
+      "stages_ms": {
+        "encode": 321.32,
+        "dense": 4.11,
+        "lexical": 3.85,
+        "rerank": 28209.73
+      }
+    }
+  ],
+  "live_probes": 183,
+  "live_max_ms": 51.3,
+  "drain_s": 93.977,
+  "after_drain": {
+    "state": "done",
+    "wait_ms": 0,
+    "run_ms": 31990,
+    "pool": 31,
+    "stages_ms": {
+      "encode": 381.19,
+      "dense": 23.99,
+      "lexical": 5.0,
+      "rerank": 31567.89
+    }
+  },
+  "final": {
+    "status": "ready",
+    "mode": "hybrid",
+    "device": "cpu",
+    "groups": 2242,
+    "active": 0,
+    "waiting": 0,
+    "max_waiting": 2,
+    "current_stage": null,
+    "counts": {
+      "accepted": 4,
+      "full": 9,
+      "quick_done": 9,
+      "done": 4
+    },
+    "p50_ms": 28545.82,
+    "p95_ms": 36812.32,
+    "samples": 4,
+    "last_error": null,
+    "wait_limit_s": 240,
+    "run_limit_s": 120,
+    "retention_s": 300,
+    "rate_per_min": 30
+  }
+}
