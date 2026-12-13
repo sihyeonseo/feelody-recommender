@@ -1,0 +1,11 @@
+**
+!engine.py
+!encoder.py
+!lexical.py
+!server.py
+!run.py
+!checksums.txt
+!requirements.txt
+!hybrid.txt
+!static/
+!static/**
