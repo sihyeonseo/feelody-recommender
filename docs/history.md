@@ -14,9 +14,9 @@ A1은 프로젝트의 첫 실험이 아니라 **검색 후보와 최종 추천�
 
 **A1로 이어진 질문:** 039번 일기의 후보 30개를 전부 채점하니 검색 19위와 22위에는 적합곡이 있었지만, 재순위화 뒤 상위 3곡은 모두 0점이었다. 최종 추천만 보면 “검색이 못 찾았다”와 “찾고도 순위에서 밀렸다”를 구별할 수 없다. 이 구분이 아래 A1 후보 진단을 읽는 출발점이다. **초기 10편 파일럿과 A1의 12편 파일럿은 별도 평가**이며, 위 숫자를 A3·A4의 1위 적합률과 이어 붙여 성능 향상률로 계산하지 않는다.
 
-**[A1 이전 실험 보관함: 실패 사례·코드·결과표](research/pre-a1/README.md)**
+**[A1 이전 실험 보관함: 실패 사례·코드·결과표](../research/pre-a1/README.md)**
 
-초기 기록: [B1·B2·B3 설계와 블라인드 채점](research/pre-a1/docs/experiments.md) · [10편 파일럿 집계 및 039번 진단](research/pre-a1/reports/top3_pilot.json) · [추임새 비교 코드](research/pre-a1/research/adlib_ablation.py) · [50곡 후보 실험 코드](research/pre-a1/feelody_rerank_preview.py). 웹 MVP의 [LLM 추천과 30편 비교](https://feelody.shop/listening-notes)는 후보 카탈로그도 바뀐 별도 서비스 평가다.
+초기 기록: [B1·B2·B3 설계와 블라인드 채점](../research/pre-a1/docs/experiments.md) · [10편 파일럿 집계 및 039번 진단](../research/pre-a1/reports/top3_pilot.json) · [추임새 비교 코드](../research/pre-a1/research/adlib_ablation.py) · [50곡 후보 실험 코드](../research/pre-a1/feelody_rerank_preview.py). 웹 MVP의 [LLM 추천과 30편 비교](https://feelody.shop/listening-notes)는 후보 카탈로그도 바뀐 별도 서비스 평가다.
 
 ## 어떻게 한 곡을 고르는가
 
@@ -24,7 +24,7 @@ A1은 프로젝트의 첫 실험이 아니라 **검색 후보와 최종 추천�
 2. **후보 보완** · 한국어 단어 내부의 문자 bigram으로 BM25 1위를 찾는다. E5 후보와 중복되면 한 번만 센다.
 3. **재순위화** · KURE-Reranker-nano가 일기와 후보 가사를 쌍으로 읽어 최대 31개 그룹에 점수를 매긴다. 가장 높은 그룹의 대표곡을 반환한다. 두 신경망 모두 공개된 가중치를 고정해 사용했다.
 
-[Hybrid 구현](research/korean-hybrid/hybrid_top1.py) · [모델 버전·후보 검색·재순위화](research/korean-hybrid/feelody_model_index.py) · [E5 토큰 분할과 임베딩](research/korean-hybrid/feelody_e5.py)
+[Hybrid 구현](../research/korean-hybrid/hybrid_top1.py) · [모델 버전·후보 검색·재순위화](../research/korean-hybrid/feelody_model_index.py) · [E5 토큰 분할과 임베딩](../research/korean-hybrid/feelody_e5.py)
 
 ## 무엇을 검증했는가
 
@@ -36,24 +36,24 @@ A 시리즈의 첫 파일럿(A1)에서는 상위 **3곡**을 블라인드 채점
 | E5 상위 30개 → KURE | 50/102 (49.0%) | 20/28 (71.4%) |
 | E5 상위 30개 + BM25 1위 → KURE | **56/102 (54.9%)** | **22/28 (78.6%)** |
 
-개발 114편 중 가설을 정한 파일럿 12편을 제외한 102편이 A3의 분모다. 같은 일기에서 기존 방식과 Hybrid를 짝지으면 부적합→적합은 개발 6편, 보류 2편이었고 반대 방향은 각각 0편이었다. 양측 정확 McNemar 검정은 개발 p=0.03125, 보류 p=0.50이었다. 보류 표본에서 달라진 사례가 적어 일반화된 개선 폭에는 불확실성이 크다. [A3 점수표](research/korean-hybrid/evaluation/Feelody_A3_results.csv) · [A4 점수표](research/korean-hybrid/evaluation/Feelody_A4_results.csv)
+개발 114편 중 가설을 정한 파일럿 12편을 제외한 102편이 A3의 분모다. 같은 일기에서 기존 방식과 Hybrid를 짝지으면 부적합→적합은 개발 6편, 보류 2편이었고 반대 방향은 각각 0편이었다. 양측 정확 McNemar 검정은 개발 p=0.03125, 보류 p=0.50이었다. 보류 표본에서 달라진 사례가 적어 일반화된 개선 폭에는 불확실성이 크다. [A3 점수표](../research/korean-hybrid/evaluation/Feelody_A3_results.csv) · [A4 점수표](../research/korean-hybrid/evaluation/Feelody_A4_results.csv)
 
-**실패 사례 D_093** · 좋아하는 선배에게 인사하지 못한 일기에서 〈겁〉이 1위(0점), 〈달팽이와 해바라기〉가 6위(2점)였다. 같은 30곡을 두고 일기를 핵심 문장으로 줄여도 〈겁〉이 1위였다. 이 사례에서는 적합곡을 검색하고도 최종 1위로 선택하지 못했다. [조건별 30곡 순위](research/korean-hybrid/evaluation/Feelody_D093_ABC.csv)
+**실패 사례 D_093** · 좋아하는 선배에게 인사하지 못한 일기에서 〈겁〉이 1위(0점), 〈달팽이와 해바라기〉가 6위(2점)였다. 같은 30곡을 두고 일기를 핵심 문장으로 줄여도 〈겁〉이 1위였다. 이 사례에서는 적합곡을 검색하고도 최종 1위로 선택하지 못했다. [조건별 30곡 순위](../research/korean-hybrid/evaluation/Feelody_D093_ABC.csv)
 
 ## 코드와 재현 경로
 
 | 목적 | 진입점 | 필요한 입력 |
 | --- | --- | --- |
-| A1 검색·재순위와 블라인드 평가표 생성 | [A1 Colab 노트북](research/korean-hybrid/notebooks/A1_114.ipynb) · [단계별 채점 도구](research/korean-hybrid/evaluation/Feelody_blind_staged.py) | GPU 런타임, 모델 키트, 평가 일기 CSV |
-| A2 후보 추가 효과 확인 | [파일럿 12편의 곡·순위·점수 변화](research/korean-hybrid/evaluation/Feelody_A2_BM25_top1.csv) | 공개 CSV |
-| D_093 원문·축약문 비교 | [D_093 Colab 노트북](research/korean-hybrid/notebooks/D093_ABC.ipynb) | 기존 A1 결과 ZIP, 후보진단 채점표 |
-| A3 평가표 생성 및 점수 집계 | [A3 Colab 노트북](research/korean-hybrid/notebooks/A3_102.ipynb) | 원 실험의 A1 결과 ZIP, 모델 키트, 일기 CSV. 집계 시 채점 완료 파일 필요 |
-| 한 편의 일기를 입력해 한 곡 추천 | [로컬 CPU Docker 실행 안내](research/korean-hybrid/docker/hybrid/README.md) | Docker와 압축 해제한 모델 키트 |
+| A1 검색·재순위와 블라인드 평가표 생성 | [A1 Colab 노트북](../research/korean-hybrid/notebooks/A1_114.ipynb) · [단계별 채점 도구](../research/korean-hybrid/evaluation/Feelody_blind_staged.py) | GPU 런타임, 모델 키트, 평가 일기 CSV |
+| A2 후보 추가 효과 확인 | [파일럿 12편의 곡·순위·점수 변화](../research/korean-hybrid/evaluation/Feelody_A2_BM25_top1.csv) | 공개 CSV |
+| D_093 원문·축약문 비교 | [D_093 Colab 노트북](../research/korean-hybrid/notebooks/D093_ABC.ipynb) | 기존 A1 결과 ZIP, 후보진단 채점표 |
+| A3 평가표 생성 및 점수 집계 | [A3 Colab 노트북](../research/korean-hybrid/notebooks/A3_102.ipynb) | 원 실험의 A1 결과 ZIP, 모델 키트, 일기 CSV. 집계 시 채점 완료 파일 필요 |
+| 한 편의 일기를 입력해 한 곡 추천 | [로컬 CPU Docker 실행 안내](../research/korean-hybrid/docker/hybrid/README.md) | Docker와 압축 해제한 모델 키트 |
 
 노트북은 기존 Colab 연구 코드를 출력과 세션 메타데이터를 제거해 공개한 것이다. 위 성능표는 기존 블라인드 평가 결과다. CPU Docker 추론과 기존 Colab 결과의 일치 여부는 아직 검증하지 않았다.
 
 ## 프로젝트 구분
 
 - 이 저장소의 `research/korean-hybrid/`가 위 평가에 사용한 방법과 결과를 담는다.
-- 저장소 루트의 FastAPI 앱은 KURE-v1 임베딩으로 검색하는 초기 프로토타입이다. [초기 앱 실행법과 API](PROTOTYPE.md)
+- `prototype/`의 FastAPI 앱은 KURE-v1 임베딩으로 검색하는 초기 프로토타입이다. [초기 앱 실행법과 API](../prototype/README.md)
 - Cloudflare에서 운영하는 LLM API 기반 웹 MVP는 별도 저장소에 있다. [Feelody 웹](https://feelody.shop/)

@@ -1,9 +1,11 @@
 # 🎧 feelody — 오늘의 마음과 닮은 노래
 
+> 프로젝트의 첫 시제품이다. 이후 연구와 평가 결과는 [저장소 첫 화면](../README.md)에서 볼 수 있다.
+
 일기를 적으면, `nlpai-lab/KURE-v1` 임베딩으로 **일기 ↔ K-pop 가사**를
 cosine 유사도로 비교해 가장 감성이 닮은 노래를 추천해주는 웹앱입니다.
 
-- **데이터**: `melon_kpop_lyrics_dataset_2000_2025.csv` (2000~2025 멜론 차트)
+- **데이터**: `melon_kpop_lyrics_dataset_2000_2025.csv` (2000~2025 멜론 차트). 가사 저작권 때문에 저장소에 넣지 않는다. 가지고 있는 파일을 이 폴더에 두고 실행한다.
 - **백엔드**: FastAPI (`app.py`) — 모델/임베딩은 백그라운드에서 1회 준비
 - **추천 엔진**: `diary2song.py` 의 `SongRecommender`
 - **프런트엔드**: `static/` (정적 HTML/CSS/JS, 빌드 불필요)
@@ -11,6 +13,7 @@ cosine 유사도로 비교해 가장 감성이 닮은 노래를 추천해주는 
 ## 빠른 실행
 
 ```bash
+cd prototype
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

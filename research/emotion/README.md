@@ -1,6 +1,6 @@
 # 일기와 가사에서 감정을 먼저 추출하는 실험
 
-[전체 연구](../../README.md) · [다음 실험](../../NEXT.md) · [모델 버전과 실제 프롬프트](settings.json) · [점수표](grades.csv)
+[전체 연구](../../README.md) · [보류한 후속 계획](PLAN_S0_vs_hybrid.md) · [모델 버전과 실제 프롬프트](settings.json) · [점수표](grades.csv)
 
 ## 1. 요약할 정보 선택
 

@@ -10,4 +10,4 @@ E5가 검색한 30개 가사 그룹에 BM25 1위를 추가하고, KURE가 일기
 
 - [검색 실패 분석과 FAISS 비교](experiments/README.md) · 후보 수, BM25 가산점, 정확 검색 대비 후보 보존율 및 T4 지연시간
 - [로컬 FastAPI](serving/README.md) · [CPU 동시 요청 결과](serving/reports/RESULTS.md)
-- [초기 연구 연혁](../../HISTORY.md) · [별도 감정 요약 연구](../emotion/README.md)
+- [초기 연구 연혁](../../docs/history.md) · [별도 감정 요약 연구](../emotion/README.md)
