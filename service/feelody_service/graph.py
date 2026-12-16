@@ -131,7 +131,8 @@ class Recommender:
             state = self.graph.invoke({"diary": diary, "attempts": 0, "timings_ms": {}, "events": []})
         timings = dict(state["timings_ms"])
         timings["total"] = round(_ms(t0), 1)
-        return {"results": state["results"], "card": state.get("card"), "fallback": state["fallback"],
+        return {"results": state["results"], "ranking": [r["card_id"] for r in state["ranked"]],
+                "card": state.get("card"), "fallback": state["fallback"],
                 "attempts": state["attempts"], "events": state["events"], "timings_ms": timings,
                 "models": {"llm": self.c.llm.name, "embeddings": self.c.embeddings_name,
                            "reranker": self.c.reranker.name}}
