@@ -61,8 +61,8 @@ Resources:
         ScanOnPush: false
       LifecyclePolicy:
         LifecyclePolicyText: |
-          {"rules": [{"rulePriority": 1, "description": "최근 이미지 3개만 남겨 저장 비용을 줄인다",
-            "selection": {"tagStatus": "any", "countType": "imageCountMoreThan", "countNumber": 3},
+          {"rules": [{"rulePriority": 1, "description": "최근 이미지 2개만 남겨 저장 비용을 줄인다",
+            "selection": {"tagStatus": "any", "countType": "imageCountMoreThan", "countNumber": 2},
             "action": {"type": "expire"}}]}
       RepositoryPolicyText:
         Version: "2012-10-17"

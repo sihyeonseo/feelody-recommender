@@ -94,7 +94,7 @@ def main():
             r = run_one(files[0], cand, a.modes, a.threads)
         except Exception as e:  # noqa: BLE001
             r = {"key": cand["key"], "error": f"{type(e).__name__}: {e}"[:300]}
-        r.update({k: fetched[cand["key"]][k] for k in ("repo", "license") if k in fetched.get(cand["key"], {})})
+        r.update({k: fetched[cand["key"]][k] for k in ("repo", "license", "origin", "origin_license") if k in fetched.get(cand["key"], {})})
         results.append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "modes"}, ensure_ascii=False),
               {m: {k: v for k, v in x.items() if k != "rows"} for m, x in r.get("modes", {}).items()}, flush=True)
@@ -106,14 +106,14 @@ def main():
 
 
 def table(summary: dict) -> str:
-    lines = ["| 모델 | 크기 | 라이선스 | 로드 | schema JSON | schema p50/p90 | free JSON | free p50 | 생성 tok/s | 감정어 한글 |",
+    lines = ["| 모델 | 크기 | 원본 라이선스 | 로드 | schema JSON | schema p50/p90 | free JSON | free p50 | 생성 tok/s | 감정어 한글 |",
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in summary["results"]:
         if "modes" not in r:
             lines.append(f"| {r['key']} | – | – | – | 실패: {str(r.get('error'))[:80]} | | | | | |")
             continue
         s, f = r["modes"].get("schema", {}), r["modes"].get("free", {})
-        lines.append(f"| {r['key']} | {r['size_mb']}MB | {r.get('license', '?')} | {r['load_s']}s | {s.get('json_ok')} | "
+        lines.append(f"| {r['key']} | {r['size_mb']}MB | {r.get('origin_license') or r.get('license', '?')} | {r['load_s']}s | {s.get('json_ok')} | "
                      f"{s.get('latency_p50_s')}s / {s.get('latency_p90_s')}s | {f.get('json_ok', '–')} | "
                      f"{f.get('latency_p50_s', '–')}s | {s.get('tokens_per_s')} | {s.get('emotions_hangul_only')} |")
     lines.append(f"\n선택: **{summary.get('chosen')}** — {summary.get('rule')}")

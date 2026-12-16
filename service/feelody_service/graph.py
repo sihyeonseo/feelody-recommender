@@ -54,6 +54,7 @@ class Components:
     explain_mode: str = "template"
     max_chars: int = 2000
     embeddings_name: str = ""
+    json_schema: bool = True
 
 
 def _ms(t0: float) -> float:
@@ -66,7 +67,7 @@ def build_graph(c: Components):
         attempt = state.get("attempts", 0) + 1
         card, event = None, "analyze_ok"
         try:
-            raw = c.llm.chat(build_card_prompt(state["diary"], c.max_chars), json_schema=CARD_JSON_SCHEMA,
+            raw = c.llm.chat(build_card_prompt(state["diary"], c.max_chars), json_schema=CARD_JSON_SCHEMA if c.json_schema else None,
                              temperature=0.2 + 0.3 * (attempt - 1), max_tokens=400)
             card = parse_card(raw)
             if card is None:
@@ -161,4 +162,5 @@ def load_components(s: Settings) -> Components:
     log.info("모델 로드 %.1f초 (llm=%s, emb=%s, reranker=%s)", time.perf_counter() - t0, llm.name,
              getattr(emb, "name", ""), reranker.name)
     return Components(llm=llm, retriever=retriever, reranker=reranker, explain_mode=s.explain_mode,
-                      max_chars=s.max_chars, embeddings_name=getattr(emb, "name", type(emb).__name__))
+                      max_chars=s.max_chars, embeddings_name=getattr(emb, "name", type(emb).__name__),
+                      json_schema=s.llm_json_schema)

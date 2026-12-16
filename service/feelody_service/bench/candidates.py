@@ -11,16 +11,17 @@ KOE5 = {"repo": "nlpai-lab/KoE5", "revision": "4123c07264e930bdbc8ca651cc2720127
 
 LLM_CANDIDATES = [
     {"key": "qwen3-1.7b", "params_b": 1.7, "repos": ["unsloth/Qwen3-1.7B-GGUF", "bartowski/Qwen_Qwen3-1.7B-GGUF"],
-     "pattern": "Q4_K_M", "no_think": True},
+     "pattern": "Q4_K_M", "no_think": True, "origin": "Qwen/Qwen3-1.7B"},
     {"key": "kanana-1.5-2.1b", "params_b": 2.1, "repos": [
         "mradermacher/kanana-1.5-2.1b-instruct-2505-GGUF", "QuantFactory/kanana-1.5-2.1b-instruct-2505-GGUF"],
-     "pattern": "Q4_K_M", "no_think": False},
+     "search": "kanana-1.5-2.1b-instruct", "pattern": "Q4_K_M", "no_think": False,
+     "origin": "kakaocorp/kanana-1.5-2.1b-instruct-2505"},
     {"key": "gemma-3-1b", "params_b": 1.0, "repos": ["ggml-org/gemma-3-1b-it-GGUF", "unsloth/gemma-3-1b-it-GGUF",
                                                       "bartowski/google_gemma-3-1b-it-GGUF"],
-     "pattern": "Q4_K_M", "no_think": False},
+     "pattern": "Q4_K_M", "no_think": False, "origin": "google/gemma-3-1b-it"},
     {"key": "qwen3-4b-2507", "params_b": 4.0, "repos": ["unsloth/Qwen3-4B-Instruct-2507-GGUF",
                                                          "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF"],
-     "pattern": "Q4_K_M", "no_think": False},
+     "pattern": "Q4_K_M", "no_think": False, "origin": "Qwen/Qwen3-4B-Instruct-2507"},
 ]
 
 # 상업적 이용이 막혀 처음부터 뺀 모델 (README에 이유를 적는다)

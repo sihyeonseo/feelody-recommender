@@ -24,7 +24,14 @@ def model_license(repo: str) -> str:
 def fetch_gguf(cand: dict, out_dir: Path) -> dict:
     from huggingface_hub import HfApi, hf_hub_download
     errors = []
-    for repo in cand["repos"]:
+    repos = list(cand["repos"])
+    if cand.get("search"):  # 정해 둔 저장소가 없을 때: 이름으로 GGUF 저장소를 찾아 내려받기 많은 순으로 시도
+        try:
+            repos += [m.id for m in HfApi().list_models(search=cand["search"], filter="gguf", sort="downloads",
+                                                        limit=8) if m.id not in repos]
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"search: {type(e).__name__}")
+    for repo in repos:
         try:
             files = [f for f in HfApi().list_repo_files(repo) if f.endswith(".gguf") and "mmproj" not in f.lower()
                      and cand["pattern"].lower() in f.lower()]
@@ -34,6 +41,8 @@ def fetch_gguf(cand: dict, out_dir: Path) -> dict:
             f = sorted(files, key=len)[0]
             path = hf_hub_download(repo, f, local_dir=str(out_dir / cand["key"]))
             return {"key": cand["key"], "repo": repo, "file": f, "path": path, "license": model_license(repo),
+                    "origin": cand.get("origin"),
+                    "origin_license": model_license(cand["origin"]) if cand.get("origin") else None,
                     "size_mb": round(Path(path).stat().st_size / 2**20)}
         except Exception as e:  # noqa: BLE001 - 다음 저장소 시도
             errors.append(f"{repo}: {type(e).__name__}: {str(e)[:120]}")
